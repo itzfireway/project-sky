@@ -138,8 +138,10 @@
 
     <div class="label">Saved progress</div>
     <div class="help" style="margin-top:0">
-      Your story, stars and best scores save by themselves in this browser after every mission and checkpoint.
-      To move them to another device (like your phone), copy your save code here and load it there.
+      <button class="pick" id="cloudBtn" style="width:100%;background:#fff;color:#1f1f1f;display:flex;align-items:center;justify-content:center;gap:10px;font-size:16px"><svg viewBox="0 0 48 48" width="22" height="22"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 2.9-2.2 5.4-4.7 7.1l7.6 5.9c4.4-4.1 6.9-10.1 6.9-17.5z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.2 0-11.5-4.2-13.4-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>Sign in with Google</button>
+      <div id="cloudIn" class="hidden" style="display:flex;align-items:center;gap:8px;font-size:16px">☁️ <b id="cloudName"></b><span style="flex:1"></span><button class="pick" id="cloudOut" style="flex:0 0 auto;min-width:0;padding:8px 14px">Sign out</button></div>
+      <div id="cloudMsg" style="margin:6px 0 10px"></div>
+      Your story, stars and best scores also save by themselves in this browser. No Google account? Copy your save code here and load it on your other device.
       <div class="row" style="margin-top:8px">
         <button class="pick" id="codeCopy">📋 Get my save code</button>
         <button class="pick" id="codeLoad">📥 Load a save code</button>
@@ -224,7 +226,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 'use strict';
-const BUILD = '2026-12-18.2';
+const BUILD = '2026-12-18.3';
 const $ = id => document.getElementById(id);
 const clamp = THREE.MathUtils.clamp, lerp = THREE.MathUtils.lerp;
 const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
@@ -243,7 +245,7 @@ const COLORS = ['#e63946', '#1d7ff0', '#ffb000', '#2bb673', '#9b5de5', '#f4f4f4'
 const S = Object.assign({ mode: 'rings', plane: 'cub', color: 0, inv: 0, sound: 1, touch: 'auto', best: {}, story: 0, mission: 0, weather: 'sunny', stars: {}, check: null }, JSON.parse(localStorage.getItem('sky-settings') || '{}'));
 if (!PLANES[S.plane]) S.plane = 'cub';
 if (S.color >= COLORS.length) S.color = 0;
-const save = () => localStorage.setItem('sky-settings', JSON.stringify(S));
+const save = () => { const v = JSON.stringify(S); if (v === localStorage.getItem('sky-settings')) return; localStorage.setItem('sky-settings', v); if (typeof cloudTouch === 'function') cloudTouch(); };
 
 // ---------- renderer ----------
 const isPhone = matchMedia('(pointer: coarse)').matches;
@@ -2469,6 +2471,7 @@ function drawOverlay() {
   const W = innerWidth, H = innerHeight;
   oc.clearRect(0, 0, W, H);
   if (G.state !== 'fly' && G.state !== 'paused') return;
+  camera.updateMatrixWorld();   // project with this frame's camera, so each box sits right on its plane
   const mark = (pos, color, frac, label, arrow) => {
     const dist = pos.distanceTo(camera.position);
     ovp.copy(pos).project(camera);
@@ -2588,6 +2591,123 @@ $('quit').onclick = toMenu;
 $('pause').onclick = () => pause(true);
 applyWeather(S.weather === 'random' ? 'sunny' : S.weather);
 refreshMenu();
+
+// ---------- Cloud save: Sign in with Google ----------
+// Shares Project Kart's Firebase project (same itzfireway.github.io site). Sky saves live in their own doc, sky/{uid},
+// so they never touch Kart's players/{uid}. The rules let each person read and write only their own doc.
+// This config isn't secret: every Firebase website ships it in its page.
+const FB_CONFIG = {
+  apiKey: 'AIzaSyDsjbYv_7JUi05HEu2sqEjkFgkDZxFAnrA', authDomain: 'project-kart.firebaseapp.com', projectId: 'project-kart',
+  storageBucket: 'project-kart.firebasestorage.app', messagingSenderId: '1084436000059', appId: '1:1084436000059:web:37a74eeb7ba09484c19b1e',
+};
+const FB_URL = n => `https://www.gstatic.com/firebasejs/10.14.1/firebase-${n}.js`;
+const cloud = { fb: null, loading: null, user: null, timer: 0, last: '', status: '' };
+const localAt = () => +localStorage.getItem('sky-local-at') || 0;
+function cloudTouch() {   // called by save(): this device changed something
+  localStorage.setItem('sky-local-at', String(Math.max(Date.now(), localAt() + 1)));
+  if (!cloud.user) return;
+  clearTimeout(cloud.timer);
+  cloud.timer = setTimeout(cloudPush, 2000);
+}
+function fbLoad() {
+  return cloud.loading = cloud.loading || Promise.all(['app', 'auth', 'firestore'].map(n => import(FB_URL(n)))).then(([app, A, F]) => {
+    const a = app.initializeApp(FB_CONFIG);
+    cloud.fb = { A, F, auth: A.getAuth(a), db: F.getFirestore(a) };
+    A.onAuthStateChanged(cloud.fb.auth, u => {
+      cloud.user = u;
+      if (u) localStorage.setItem('sky-cloud-on', '1');
+      if (u) cloudPull(); else cloudUi();
+    });
+    return cloud.fb;
+  }).catch(e => { cloud.loading = null; throw e; });
+}
+function cloudUi(status) {
+  if (status !== undefined) cloud.status = status;
+  const u = cloud.user;
+  $('cloudBtn').classList.toggle('hidden', !!u);
+  $('cloudIn').classList.toggle('hidden', !u);
+  if (u) $('cloudName').textContent = (u.displayName || u.email || 'Signed in').split(' ')[0];
+  $('cloudMsg').textContent = cloud.status || (u ? 'Your story, stars and best scores are saved to your Google account ✓' : 'Sign in to keep your story and scores in your Google account, on every device.');
+}
+async function cloudPush() {
+  clearTimeout(cloud.timer); cloud.timer = 0;
+  if (!cloud.user || !cloud.fb) return;
+  const json = JSON.stringify(S);
+  if (json === cloud.last) return;
+  const { F, db } = cloud.fb, uid = cloud.user.uid;
+  cloudUi('Saving…');
+  try {
+    await F.setDoc(F.doc(db, 'sky', uid), { at: localAt(), build: BUILD, data: json });
+    if (cloud.user && cloud.user.uid === uid) { cloud.last = json; cloudUi(''); }
+  } catch (e) { cloudUi(`Couldn't save to your account (${e.code || e.message}). It'll try again next time something changes.`); }
+}
+// Blend the account's copy with this device: story, stars and best scores keep the best of both;
+// the checkpoint and settings (plane, colour, weather…) come from whichever side changed last.
+function cloudMerge(doc) {
+  let C; try { C = JSON.parse(doc.data); } catch (e) { return false; }
+  if (!C || typeof C !== 'object') return false;
+  const before = JSON.stringify(S), newer = (doc.at || 0) > localAt();
+  const story = Math.max(S.story || 0, C.story || 0), stars = { ...S.stars }, best = { ...S.best };
+  for (const k in C.stars || {}) stars[k] = Math.max(stars[k] || 0, C.stars[k]);
+  for (const k in C.best || {}) best[k] = Math.max(best[k] || 0, C.best[k]);
+  if (newer) for (const k of ['mode', 'plane', 'color', 'inv', 'sound', 'touch', 'weather', 'mission', 'check']) if (k in C) S[k] = C[k];
+  Object.assign(S, { story, stars, best });
+  if (S.check && S.check.m < S.story - 1) S.check = null;   // a checkpoint in a mission that's already done is old
+  if (!PLANES[S.plane]) S.plane = 'cub';
+  if (S.color >= COLORS.length) S.color = 0;
+  localStorage.setItem('sky-settings', JSON.stringify(S));
+  localStorage.setItem('sky-local-at', String(Math.max(doc.at || 0, localAt())));
+  return JSON.stringify(S) !== before;
+}
+async function cloudPull() {
+  const { F, db } = cloud.fb, uid = cloud.user.uid;
+  cloudUi('Loading your saved progress…');
+  try {
+    const snap = await F.getDoc(F.doc(db, 'sky', uid));
+    if (!cloud.user || cloud.user.uid !== uid) return;
+    const changed = snap.exists() ? cloudMerge(snap.data()) : false;
+    cloud.last = '';
+    await cloudPush();
+    cloudUi(changed ? 'Loaded your progress from your Google account ✓' : '');
+    if (changed && G.state === 'menu') { setPlane(S.plane); bodyMat.color.copy(col(COLORS[S.color])); applyWeather(S.weather === 'random' ? 'sunny' : S.weather); refreshMenu(); }
+  } catch (e) { cloudUi(`Couldn't load your saved progress (${e.code || e.message})`); }
+}
+$('cloudBtn').onclick = async () => {
+  cloudUi('Opening Google sign-in…');
+  try {
+    const { A, auth } = cloud.fb || await fbLoad();
+    await A.signInWithPopup(auth, new A.GoogleAuthProvider());
+  } catch (e) {
+    const c = e.code || '';
+    cloudUi(c === 'auth/popup-closed-by-user' || c === 'auth/cancelled-popup-request' ? ''
+      : c === 'auth/popup-blocked' ? 'Your browser blocked the sign-in window. Tap Sign in with Google again.'
+      : c === 'auth/unauthorized-domain' ? 'Signing in only works on the online game at itzfireway.github.io/project-sky'
+      : `Couldn't sign in (${c || e.message})`);
+  }
+};
+$('cloudOut').onclick = async () => {
+  if (cloud.timer) await cloudPush();
+  localStorage.removeItem('sky-cloud-on');
+  cloud.last = '';
+  cloudUi('Signed out. Your progress stays on this device too.');
+  try { await cloud.fb.A.signOut(cloud.fb.auth); } catch (e) {}
+};
+addEventListener('visibilitychange', () => { if (document.hidden && cloud.timer) cloudPush(); });
+addEventListener('pagehide', () => { if (cloud.timer) cloudPush(); });
+cloudUi();
+if (location.protocol.startsWith('http')) {
+  if (localStorage.getItem('sky-cloud-on') === '1') fbLoad().catch(() => cloudUi("Couldn't reach your Google account. Your progress is still saved on this device."));
+  else setTimeout(() => fbLoad().catch(() => {}), 2500);
+} else cloudUi('Signing in works on the online game: itzfireway.github.io/project-sky');
+
+// ---------- auto-update: GitHub Pages caches the page for a while, so check for a newer copy once ----------
+if (location.hostname.endsWith('github.io')) setTimeout(async () => {
+  try {
+    const t = await (await fetch(location.pathname, { cache: 'reload' })).text();
+    const m = t.match(/const BUILD = '([^']+)'/);
+    if (m && m[1] !== BUILD && G.state === 'menu' && !sessionStorage.getItem('sky-upd-' + m[1])) { sessionStorage.setItem('sky-upd-' + m[1], '1'); location.reload(); }
+  } catch (e) {}
+}, 1500);
 
 // ---------- loop ----------
 function menuShot(now) {
