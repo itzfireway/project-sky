@@ -1,10 +1,6 @@
 # Project Sky ✈
 
-<p align="center">
-  <a href="https://itzfireway.github.io/project-sky/"><img src="play-button.svg" width="360" alt="Play now"></a>
-</p>
-
-<p align="center"><b><a href="https://itzfireway.github.io/project-sky/">▶ Click here to play in your browser</a></b> · works on computer and phone</p>
+**[Play now](https://itzfireway.github.io/project-sky/)**
 
 A 3D airplane game in one web page (three.js). Fly through rings, pop balloons, land on runways, fight sky pirates.
 
