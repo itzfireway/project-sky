@@ -39,6 +39,70 @@
   .help kbd { background: rgba(255,255,255,.18); border-radius: 4px; padding: 0 5px; font-family: inherit; font-size: 12px; }
   .best { margin-top: 10px; font-size: 14px; opacity: .85; }
 
+  /* ---- main menu ---- */
+  #menu { background: linear-gradient(90deg, rgba(8,22,52,.55) 0%, rgba(8,22,52,.15) 45%, rgba(8,22,52,0) 70%); display: block; overflow: hidden; }
+  #mPanel { position: absolute; left: max(18px, env(safe-area-inset-left)); top: 18px; bottom: 18px; width: 410px; display: flex; flex-direction: column; overflow-y: auto; padding: 18px 20px 0; border-radius: 22px;
+    background: rgba(12,28,62,.72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,.14); box-shadow: 0 20px 50px rgba(0,0,0,.35); text-align: left; scrollbar-width: none; }
+  #mPanel::-webkit-scrollbar { display: none; }
+  .logo { font-size: 34px; font-weight: 900; letter-spacing: 1px; line-height: 1; background: linear-gradient(180deg, #fff 30%, #ffe27a); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 3px 0 #1b4f8a); }
+  .tag { opacity: .75; font-size: 14px; margin: 6px 0 4px; }
+  #mPanel .label { margin: 14px 0 7px; }
+  #wxNote { text-transform: none; letter-spacing: 0; opacity: .8; font-size: 12px; margin-left: 4px; }
+  #modes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .mcard { position: relative; text-align: left; padding: 9px 11px 8px; border-radius: 16px; border: 2px solid rgba(255,255,255,.12); background: rgba(255,255,255,.07); color: #fff; cursor: pointer; transition: transform .12s, background .12s, border-color .12s; }
+  .mcard:hover { background: rgba(255,255,255,.13); transform: translateY(-2px); }
+  .mcard:first-child { grid-column: span 2; min-height: 0; padding-left: 64px; }
+  .mcard:first-child i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-size: 34px; }
+  .mcard i { font-style: normal; font-size: 20px; display: block; line-height: 1.1; }
+  .mcard b { display: block; font-size: 15px; margin-top: 3px; }
+  .mcard small { display: block; font-size: 12px; opacity: .72; margin-top: 2px; line-height: 1.3; }
+  .mcard em { display: block; font-style: normal; font-size: 12px; font-weight: 700; color: #ffd23f; margin-top: 4px; min-height: 15px; }
+  .mcard.on { border-color: #ffd23f; background: linear-gradient(160deg, rgba(255,210,63,.32), rgba(255,210,63,.1)); box-shadow: 0 0 0 4px rgba(255,210,63,.12); }
+  #wxPick { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+  #hangar .hLabel { margin: 12px 0 6px; text-align: left; font-size: 12px; }
+  .wx { padding: 6px 0 5px; border-radius: 12px; border: 2px solid rgba(255,255,255,.12); background: rgba(255,255,255,.07); color: #fff; font-size: 22px; cursor: pointer; line-height: 1; }
+  .wx small { display: block; font-size: 10px; margin-top: 4px; opacity: .8; font-weight: 600; }
+  .wx.on { border-color: #ffd23f; background: rgba(255,210,63,.25); }
+  .wx.off { opacity: .35; }
+  #playDock { position: sticky; bottom: 0; margin: 14px -20px 0; padding: 4px 20px 20px; background: linear-gradient(180deg, rgba(12,28,62,0), rgba(12,28,62,.95) 35%); margin-top: auto; }
+  #play { font-size: 26px; padding: 15px; letter-spacing: 3px; background: linear-gradient(180deg, #ffe066, #ffbf1f); }
+  #contStory { margin-top: 14px; font-size: 17px; padding: 13px; background: linear-gradient(180deg, #8dffaa, #4fdc78); color: #0f3b22; box-shadow: 0 5px 0 #2e9a52; }
+  #mTop { position: absolute; top: max(18px, env(safe-area-inset-top)); right: max(18px, env(safe-area-inset-right)); display: flex; gap: 8px; }
+  .tbar { height: 44px; padding: 0 16px 0 8px; border-radius: 22px; border: 1px solid rgba(255,255,255,.2); background: rgba(12,28,62,.65); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); color: #fff; font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px; cursor: pointer; }
+  .tbar.round { width: 44px; padding: 0; justify-content: center; font-size: 19px; }
+  #acctIcon { width: 30px; height: 30px; border-radius: 50%; background: #fff; color: #333; display: flex; align-items: center; justify-content: center; font-size: 16px; overflow: hidden; }
+  #acctIcon img { width: 100%; height: 100%; object-fit: cover; }
+  #hangar { position: absolute; right: max(18px, env(safe-area-inset-right)); bottom: 18px; width: min(460px, calc(100vw - 470px)); padding: 14px 16px; border-radius: 20px; background: rgba(12,28,62,.68); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,.14); text-align: left; }
+  .hTop { display: flex; align-items: center; gap: 10px; }
+  .hName { flex: 1; text-align: center; }
+  .hName b { display: block; font-size: 22px; }
+  .hName span { font-size: 13px; opacity: .75; }
+  .arrow { width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(255,255,255,.14); color: #fff; font-size: 26px; line-height: 1; cursor: pointer; padding-bottom: 3px; }
+  .arrow:hover { background: rgba(255,255,255,.25); }
+  #pStats { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 16px; margin: 10px 0 10px; }
+  #pStats .stat { font-size: 11px; }
+  #pStats .stat span { width: 54px; }
+  #pStats .stat i { height: 7px; }
+  #planes { display: flex; justify-content: center; gap: 6px; margin-bottom: 10px; }
+  #planes .dot { width: 10px; height: 10px; border-radius: 50%; border: 0; padding: 0; background: rgba(255,255,255,.3); cursor: pointer; }
+  #planes .dot.on { background: #ffd23f; width: 26px; border-radius: 5px; }
+  #colors { justify-content: center; gap: 8px; flex-wrap: nowrap; }
+  #colors .swatch { width: 32px; height: 32px; flex: 0 0 32px; }
+  .modal { background: rgba(5,15,35,.6); z-index: 20; align-items: center; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+  .modal .box { width: min(480px, calc(100% - 28px)); margin: auto; padding: 18px 20px 22px; border-radius: 20px; background: #13295a; border: 1px solid rgba(255,255,255,.15); box-shadow: 0 30px 70px rgba(0,0,0,.5); text-align: left; max-height: calc(100% - 28px); overflow-y: auto; }
+  .boxHead { display: flex; align-items: center; justify-content: space-between; font-size: 20px; margin-bottom: 6px; }
+  .x { width: 36px; height: 36px; border-radius: 50%; border: 0; background: rgba(255,255,255,.12); color: #fff; font-size: 16px; cursor: pointer; }
+  .pick.danger { border-color: rgba(255,110,110,.45); color: #ffb3b3; }
+  /* phones / narrow screens: one column you scroll */
+  @media (max-width: 900px) {
+    #menu { overflow-y: auto; background: linear-gradient(180deg, rgba(8,22,52,.35), rgba(8,22,52,.75)); }
+    #mPanel { position: relative; left: auto; top: auto; bottom: auto; width: auto; margin: 70px 12px 0; overflow: visible; }
+    #hangar { position: relative; right: auto; bottom: auto; width: auto; margin: 12px 12px 24px; }
+    #mTop { right: 12px; top: max(12px, env(safe-area-inset-top)); }
+    #playDock { position: sticky; bottom: 0; }
+  }
+  @media (max-width: 380px) { #wxPick { grid-template-columns: repeat(3, 1fr); } }
+
   #hud { position: fixed; inset: 0; pointer-events: none; z-index: 5; text-shadow: 0 2px 4px rgba(0,0,0,.55); font-weight: 700; }
   #hud .tl { position: absolute; top: max(12px, env(safe-area-inset-top)); left: max(14px, env(safe-area-inset-left)); font-size: 15px; line-height: 1.5; }
   #score { font-size: 30px; }
@@ -88,63 +152,80 @@
 <body>
 
 <div id="menu" class="screen">
-  <div class="col">
-    <h1>✈ PROJECT SKY</h1>
-    <div class="sub">Fly through rings, pop balloons, fight sky pirates.</div>
+  <div id="mPanel">
+    <div class="logo">✈ PROJECT SKY</div>
+    <div class="tag">Fly, race and fight across the sky</div>
+    <button class="big hidden" id="contStory"></button>
 
-    <div class="label">Mode</div>
-    <div class="row" id="modes">
-      <button class="pick" data-mode="rings">Ring Rush<small>beat the clock</small></button>
-      <button class="pick" data-mode="balloons">Balloon Pop<small>90 seconds</small></button>
-      <button class="pick" data-mode="free">Free Flight<small>start on the runway</small></button>
-      <button class="pick" data-mode="story">Story<small>7 missions</small></button>
-      <button class="pick" data-mode="dogfight">Dogfight<small>endless waves</small></button>
+    <div class="label">Choose a mode</div>
+    <div id="modes">
+      <button class="mcard" data-mode="story"><i>📖</i><b>Story</b><small>7 missions vs the Crow Gang</small><em data-best="story"></em></button>
+      <button class="mcard" data-mode="dogfight"><i>💥</i><b>Dogfight</b><small>endless pirate waves</small><em data-best="dogfight"></em></button>
+      <button class="mcard" data-mode="rings"><i>🟡</i><b>Ring Rush</b><small>fly through rings, beat the clock</small><em data-best="rings"></em></button>
+      <button class="mcard" data-mode="balloons"><i>🎈</i><b>Balloon Pop</b><small>pop all you can in 90 s</small><em data-best="balloons"></em></button>
+      <button class="mcard" data-mode="free"><i>🛫</i><b>Free Flight</b><small>take off, explore, land anywhere</small><em data-best="free"></em></button>
     </div>
 
-    <div class="label">Weather</div>
-    <div class="row" id="wxPick">
-      <button class="pick" data-w="sunny">☀️ Sunny</button>
-      <button class="pick" data-w="cloudy">☁️ Cloudy</button>
-      <button class="pick" data-w="rain">🌧️ Rain</button>
-      <button class="pick" data-w="storm">⛈️ Storm</button>
-      <button class="pick" data-w="snow">❄️ Snow</button>
-      <button class="pick" data-w="random">🎲 Random</button>
-    </div>
-    <div class="sub" style="font-size:12px;margin:4px 0 0;text-align:left" id="wxNote"></div>
 
-    <div class="label">Plane</div>
+    <div id="playDock"><button class="big" id="play">FLY!</button></div>
+    <div id="bestLine" class="hidden"></div>
+  </div>
+
+  <div id="mTop">
+    <button class="tbar" id="acctBtn"><span id="acctIcon">👤</span><span id="acctTxt">Sign in</span></button>
+    <button class="tbar round" id="setBtn" title="Settings">⚙️</button>
+    <button class="tbar round" id="helpBtn" title="How to play">❓</button>
+  </div>
+
+  <div id="hangar">
+    <div class="hTop">
+      <button class="arrow" id="planePrev">‹</button>
+      <div class="hName"><b id="pName"></b><span id="pDesc"></span></div>
+      <button class="arrow" id="planeNext">›</button>
+    </div>
+    <div id="pStats"></div>
     <div id="planes"></div>
-
-    <div class="label">Colour</div>
     <div class="row" id="colors"></div>
+      <div class="label hLabel">Weather <span id="wxNote"></span></div>
+    <div id="wxPick">
+      <button class="wx" data-w="sunny" title="Sunny">☀️<small>Sunny</small></button>
+      <button class="wx" data-w="cloudy" title="Cloudy">☁️<small>Cloudy</small></button>
+      <button class="wx" data-w="rain" title="Rain">🌧️<small>Rain</small></button>
+      <button class="wx" data-w="storm" title="Storm">⛈️<small>Storm</small></button>
+      <button class="wx" data-w="snow" title="Snow">❄️<small>Snow</small></button>
+      <button class="wx" data-w="random" title="Random">🎲<small>Random</small></button>
+    </div>
+  </div>
+</div>
 
+<div id="settings" class="screen modal hidden">
+  <div class="box">
+    <div class="boxHead"><b>⚙️ Settings</b><button class="x" data-close>✕</button></div>
+    <div class="label">Saved progress</div>
+      <button class="pick" id="cloudBtn" style="width:100%;background:#fff;color:#1f1f1f;display:flex;align-items:center;justify-content:center;gap:10px;font-size:16px"><svg viewBox="0 0 48 48" width="22" height="22"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 2.9-2.2 5.4-4.7 7.1l7.6 5.9c4.4-4.1 6.9-10.1 6.9-17.5z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.2 0-11.5-4.2-13.4-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>Sign in with Google</button>
+      <div id="cloudIn" class="hidden" style="display:flex;align-items:center;gap:8px;font-size:16px">☁️ <b id="cloudName"></b><span style="flex:1"></span><button class="pick" id="cloudOut" style="flex:0 0 auto;min-width:0;padding:8px 14px">Sign out</button></div>
+      <div id="cloudMsg" style="margin:6px 0 4px;font-size:13px;opacity:.85;text-align:left"></div>
     <div class="label">Up / down (W/S and the stick)</div>
     <div class="row" id="pitchPick">
       <button class="pick" data-inv="0">Up = nose up</button>
       <button class="pick" data-inv="1">Up = nose down<small>like a real pilot</small></button>
     </div>
-
     <div class="label">Phone controls</div>
     <div class="row" id="touchPick">
       <button class="pick" data-t="auto">Auto<small>on for phones</small></button>
       <button class="pick" data-t="on">Always on</button>
       <button class="pick" data-t="off">Off</button>
     </div>
+    <div class="label">Sound</div>
+    <button class="pick" id="soundBtn" style="width:100%">Sound: On</button>
+    <button class="pick danger" id="resetStory" style="width:100%;margin-top:18px">Reset story progress</button>
+  </div>
+</div>
 
-    <button class="big" id="play">FLY!</button>
-    <button class="big hidden" id="contStory" style="background:#7dff9a;box-shadow:0 5px 0 #3fae5c"></button>
-    <div class="best" id="bestLine"></div>
-    <button class="big ghost" id="soundBtn">Sound: On</button>
-
-    <div class="label">Saved progress</div>
+<div id="helpBox" class="screen modal hidden">
+  <div class="box">
+    <div class="boxHead"><b>❓ How to play</b><button class="x" data-close>✕</button></div>
     <div class="help" style="margin-top:0">
-      <button class="pick" id="cloudBtn" style="width:100%;background:#fff;color:#1f1f1f;display:flex;align-items:center;justify-content:center;gap:10px;font-size:16px"><svg viewBox="0 0 48 48" width="22" height="22"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 2.9-2.2 5.4-4.7 7.1l7.6 5.9c4.4-4.1 6.9-10.1 6.9-17.5z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.2 0-11.5-4.2-13.4-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>Sign in with Google</button>
-      <div id="cloudIn" class="hidden" style="display:flex;align-items:center;gap:8px;font-size:16px">☁️ <b id="cloudName"></b><span style="flex:1"></span><button class="pick" id="cloudOut" style="flex:0 0 auto;min-width:0;padding:8px 14px">Sign out</button></div>
-      <div id="cloudMsg" style="margin:6px 0 10px"></div>
-      <button class="pick" id="resetStory" style="width:100%;margin-top:8px">Reset story progress</button>
-    </div>
-
-    <div class="help">
       <b>Computer:</b> <kbd>↑</kbd>/<kbd>↓</kbd> speed up / slow down · <kbd>W</kbd>/<kbd>S</kbd> nose up/down · <kbd>A</kbd>/<kbd>D</kbd> or <kbd>←</kbd>/<kbd>→</kbd> turn · <kbd>G</kbd> wheels · <kbd>Space</kbd> shoot · <kbd>Shift</kbd> turbo (hold it longer to go faster) · <kbd>P</kbd> pause<br>
       <b>Phone:</b> stick on the left to steer, throttle slider on the right for speed, plus Fire, Boost and Wheels buttons.<br>
       <b>Fighting:</b> get behind a pirate plane and shoot. Your guns aim a little for you. Hurt? Land on any runway to repair.<br>
@@ -218,7 +299,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 'use strict';
-const BUILD = '2026-12-18.5';
+const BUILD = '2026-12-18.6';
 const $ = id => document.getElementById(id);
 const clamp = THREE.MathUtils.clamp, lerp = THREE.MathUtils.lerp;
 const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
@@ -1862,6 +1943,7 @@ function spawnInAir() {
 }
 
 function start() {
+  camera.clearViewOffset();
   audio();
   if (ac && ac.state === 'suspended') ac.resume();
   clearWorld();
@@ -2569,36 +2651,65 @@ function updateFx(dt) {
 
 // ---------- menu ----------
 function refreshMenu() {
-  document.querySelectorAll('#modes .pick').forEach(b => b.classList.toggle('on', b.dataset.mode === S.mode));
+  document.querySelectorAll('#modes .mcard').forEach(b => b.classList.toggle('on', b.dataset.mode === S.mode));
+  document.querySelectorAll('#modes em').forEach(e => {
+    const k = e.dataset.best;
+    if (k === 'story') { const st = Object.values(S.stars).reduce((a, v) => a + v, 0); e.textContent = `${Math.min(S.story, STORY.length)}/${STORY.length} missions · ⭐ ${st}/${STORY.length * 3}`; }
+    else e.textContent = S.best[k] ? `🏆 Best ${S.best[k]}` : 'No best score yet';
+  });
+  document.querySelectorAll('#wxPick .wx').forEach(b => b.classList.toggle('off', S.mode === 'story'));
+  const pl = PLANES[S.plane];
+  $('pName').textContent = pl.name; $('pDesc').textContent = pl.desc;
+  const bar = (label, v) => `<div class="stat"><span>${label}</span><i style="--v:${Math.round(clamp(v, 0.08, 1) * 100)}%"></i></div>`;
+  $('pStats').innerHTML = bar('Speed', pl.max / 150) + bar('Turning', (pl.turn - 0.5) / 0.9) + bar('Turbo', pl.fuel / 7) + bar('Takeoff', (50 - pl.stall) / 32);
+  document.querySelectorAll('#planes .dot').forEach(b => b.classList.toggle('on', b.dataset.p === S.plane));
   document.querySelectorAll('#pitchPick .pick').forEach(b => b.classList.toggle('on', +b.dataset.inv === S.inv));
-  document.querySelectorAll('#wxPick .pick').forEach(b => b.classList.toggle('on', b.dataset.w === S.weather));
-  $('wxNote').textContent = S.mode === 'story' ? 'Story missions have their own weather.' : S.weather === 'random' ? 'A surprise every flight!' : '';
+  document.querySelectorAll('#wxPick .wx').forEach(b => b.classList.toggle('on', b.dataset.w === S.weather));
+  $('wxNote').textContent = S.mode === 'story' ? '· story missions pick their own' : S.weather === 'random' ? '· a surprise every flight' : '';
   const cs = $('contStory'), next = storyNext();
   cs.classList.toggle('hidden', !next);
-  if (next) cs.textContent = next.check ? `▶ CONTINUE STORY · Mission ${next.i + 1} (checkpoint)` : `▶ CONTINUE STORY · Mission ${next.i + 1}`;
+  if (next) cs.textContent = next.check ? `▶ Continue story · Mission ${next.i + 1} (checkpoint)` : `▶ Continue story · Mission ${next.i + 1}`;
   document.querySelectorAll('#touchPick .pick').forEach(b => b.classList.toggle('on', b.dataset.t === S.touch));
-  document.querySelectorAll('.pcard').forEach(b => b.classList.toggle('on', b.dataset.p === S.plane));
   document.querySelectorAll('.swatch').forEach((b, i) => b.classList.toggle('on', i === S.color));
   $('soundBtn').textContent = 'Sound: ' + (S.sound ? 'On' : 'Off');
   const b = S.best;
   $('bestLine').textContent = `Best: Ring Rush ${b.rings || 0} · Balloon Pop ${b.balloons || 0} · Free Flight ${b.free || 0} · Dogfight ${b.dogfight || 0} · Story ${Math.min(S.story, STORY.length)}/${STORY.length}`;
-  $('play').textContent = S.mode === 'story' ? 'CHOOSE MISSION' : 'FLY!';
+  $('play').textContent = S.mode === 'story' ? 'CHOOSE MISSION ›' : 'FLY!';
 }
+const pickPlane = id => { S.plane = id; save(); setPlane(id); refreshMenu(); };
 for (const [id, p] of Object.entries(PLANES)) {
-  const c = document.createElement('button');
-  c.className = 'pcard'; c.dataset.p = id;
-  const bar = (label, v) => `<div class="stat"><span>${label}</span><i style="--v:${Math.round(clamp(v, 0.08, 1) * 100)}%"></i></div>`;
-  c.innerHTML = `<b>${p.name}</b><div class="desc">${p.desc}</div>` + bar('Speed', p.max / 150) + bar('Turning', (p.turn - 0.5) / 0.9) + bar('Boost', p.fuel / 7) + bar('Takeoff', (50 - p.stall) / 32);
-  c.onclick = () => { S.plane = id; save(); setPlane(id); refreshMenu(); };
-  $('planes').appendChild(c);
+  const d = document.createElement('button');
+  d.className = 'dot'; d.dataset.p = id; d.title = p.name;
+  d.onclick = () => pickPlane(id);
+  $('planes').appendChild(d);
 }
+const stepPlane = n => { const ids = Object.keys(PLANES); pickPlane(ids[(ids.indexOf(S.plane) + n + ids.length) % ids.length]); };
+$('planePrev').onclick = () => stepPlane(-1);
+$('planeNext').onclick = () => stepPlane(1);
+addEventListener('keydown', e => {
+  if (G.state !== 'menu' || !$('settings').classList.contains('hidden') || !$('helpBox').classList.contains('hidden')) {
+    if (e.code === 'Escape') document.querySelectorAll('.modal').forEach(m => m.classList.add('hidden'));
+    return;
+  }
+  if ($('menu').classList.contains('hidden')) return;
+  if (e.code === 'ArrowLeft') stepPlane(-1);
+  if (e.code === 'ArrowRight') stepPlane(1);
+  if (e.code === 'Enter') $('play').click();
+});
+const openModal = id => $(id).classList.remove('hidden');
+$('setBtn').onclick = () => openModal('settings');
+$('helpBtn').onclick = () => openModal('helpBox');
+$('acctBtn').onclick = () => openModal('settings');
+document.querySelectorAll('.modal').forEach(m => {
+  m.onclick = e => { if (e.target === m || e.target.hasAttribute('data-close')) m.classList.add('hidden'); };
+});
 COLORS.forEach((c, i) => {
   const s = document.createElement('button'); s.className = 'swatch'; s.style.background = c;
   s.onclick = () => { S.color = i; bodyMat.color.copy(col(c)); save(); refreshMenu(); };
   $('colors').appendChild(s);
 });
-document.querySelectorAll('#modes .pick').forEach(b => b.onclick = () => { S.mode = b.dataset.mode; save(); refreshMenu(); });
-document.querySelectorAll('#wxPick .pick').forEach(b => b.onclick = () => { S.weather = b.dataset.w; save(); applyWeather(S.weather === 'random' ? 'sunny' : S.weather); refreshMenu(); });
+document.querySelectorAll('#modes .mcard').forEach(b => b.onclick = () => { S.mode = b.dataset.mode; save(); refreshMenu(); });
+document.querySelectorAll('#wxPick .wx').forEach(b => b.onclick = () => { S.weather = b.dataset.w; save(); applyWeather(S.weather === 'random' ? 'sunny' : S.weather); refreshMenu(); });
 document.querySelectorAll('#pitchPick .pick').forEach(b => b.onclick = () => { S.inv = +b.dataset.inv; save(); refreshMenu(); });
 document.querySelectorAll('#touchPick .pick').forEach(b => b.onclick = () => { S.touch = b.dataset.t; save(); refreshMenu(); });
 $('soundBtn').onclick = () => { S.sound = S.sound ? 0 : 1; save(); refreshMenu(); };
@@ -2657,6 +2768,8 @@ function cloudUi(status) {
   $('cloudBtn').classList.toggle('hidden', !!u);
   $('cloudIn').classList.toggle('hidden', !u);
   if (u) $('cloudName').textContent = (u.displayName || u.email || 'Signed in').split(' ')[0];
+  $('acctTxt').textContent = u ? $('cloudName').textContent + ' ☁️' : 'Sign in';
+  $('acctIcon').innerHTML = u && u.photoURL ? `<img src="${u.photoURL}" referrerpolicy="no-referrer" alt="">` : u ? '😀' : '<svg viewBox="0 0 48 48" width="18" height="18"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 2.9-2.2 5.4-4.7 7.1l7.6 5.9c4.4-4.1 6.9-10.1 6.9-17.5z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.2 0-11.5-4.2-13.4-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>';
   $('cloudMsg').textContent = cloud.status || (u ? 'Your story, stars and best scores are saved to your Google account ✓' : 'Sign in to keep your story and scores in your Google account, on every device.');
 }
 async function cloudPush() {
@@ -2763,6 +2876,8 @@ function loop(now) {
   const dt = clamp((now - last) / 1000, 0, 0.05); last = now;   // never negative (the first frame can be stamped before the world finished building)
   if (G.state === 'fly') { update(dt); if (G.state === 'fly') updateHud(dt); }
   if (G.state === 'menu') menuShot(now);
+  const off = G.state === 'menu' && innerWidth > 900 && !$('menu').classList.contains('hidden');
+  if (off !== !!camera.view?.enabled) { if (off) camera.setViewOffset(innerWidth, innerHeight, -Math.min(260, innerWidth * 0.17), innerHeight * 0.14, innerWidth, innerHeight); else camera.clearViewOffset(); }
   else if (G.state !== 'paused') updateCamera(dt);
   if (G.state !== 'paused') updateFx(dt);
   drawOverlay();
@@ -2773,7 +2888,7 @@ function loop(now) {
 requestAnimationFrame(loop);
 
 addEventListener('resize', () => {
-  camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+  camera.aspect = innerWidth / innerHeight; camera.clearViewOffset(); camera.updateProjectionMatrix();
   renderer.setSize(innerWidth, innerHeight);
   sizeOverlay();
 });
