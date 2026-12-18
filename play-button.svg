@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="96" viewBox="0 0 360 96">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd54a"/><stop offset="1" stop-color="#ff9f1a"/></linearGradient></defs>
+  <rect x="4" y="10" width="352" height="80" rx="40" fill="#b85f00"/>
+  <rect x="4" y="4" width="352" height="80" rx="40" fill="url(#g)"/>
+  <circle cx="58" cy="44" r="28" fill="#fff"/>
+  <path d="M50 30 L72 44 L50 58 Z" fill="#ff9f1a"/>
+  <text x="210" y="57" font-family="Arial Black, Arial, Helvetica, sans-serif" font-size="38" font-weight="900" fill="#fff" text-anchor="middle" stroke="#b85f00" stroke-width="1.5">PLAY NOW</text>
+</svg>
