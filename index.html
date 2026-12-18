@@ -141,14 +141,6 @@
       <button class="pick" id="cloudBtn" style="width:100%;background:#fff;color:#1f1f1f;display:flex;align-items:center;justify-content:center;gap:10px;font-size:16px"><svg viewBox="0 0 48 48" width="22" height="22"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 2.9-2.2 5.4-4.7 7.1l7.6 5.9c4.4-4.1 6.9-10.1 6.9-17.5z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.2 0-11.5-4.2-13.4-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>Sign in with Google</button>
       <div id="cloudIn" class="hidden" style="display:flex;align-items:center;gap:8px;font-size:16px">☁️ <b id="cloudName"></b><span style="flex:1"></span><button class="pick" id="cloudOut" style="flex:0 0 auto;min-width:0;padding:8px 14px">Sign out</button></div>
       <div id="cloudMsg" style="margin:6px 0 10px"></div>
-      Your story, stars and best scores also save by themselves in this browser. No Google account? Copy your save code here and load it on your other device.
-      <div class="row" style="margin-top:8px">
-        <button class="pick" id="codeCopy">📋 Get my save code</button>
-        <button class="pick" id="codeLoad">📥 Load a save code</button>
-      </div>
-      <input id="codeBox" class="hidden" style="width:100%;margin-top:8px;padding:10px;border-radius:10px;border:0;font-size:14px" placeholder="Paste a save code here">
-      <button class="pick hidden" id="codeGo" style="width:100%;margin-top:6px">Load this code</button>
-      <div id="codeMsg" style="margin-top:6px"></div>
       <button class="pick" id="resetStory" style="width:100%;margin-top:8px">Reset story progress</button>
     </div>
 
@@ -226,7 +218,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 'use strict';
-const BUILD = '2026-12-18.4';
+const BUILD = '2026-12-18.5';
 const $ = id => document.getElementById(id);
 const clamp = THREE.MathUtils.clamp, lerp = THREE.MathUtils.lerp;
 const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
@@ -2617,28 +2609,6 @@ $('contStory').onclick = () => {
   const n = storyNext(); if (!n) return;
   audio(); S.mode = 'story'; S.mission = n.i; save();
   if (n.check) { fromCheck = true; start(); } else showStory(n.i, false);
-};
-$('codeCopy').onclick = () => {
-  const code = 'SKY1-' + btoa(JSON.stringify({ s: S.story, st: S.stars, b: S.best, c: S.check }));
-  const box = $('codeBox'); box.classList.remove('hidden'); $('codeGo').classList.add('hidden');
-  box.value = code; box.select();
-  (navigator.clipboard ? navigator.clipboard.writeText(code) : Promise.reject()).then(() => $('codeMsg').textContent = '✅ Copied! Paste it into Project Sky on your other device.', () => $('codeMsg').textContent = 'Copy the code in the box above.');
-};
-$('codeLoad').onclick = () => { const box = $('codeBox'); box.classList.remove('hidden'); box.value = ''; box.focus(); $('codeGo').classList.remove('hidden'); $('codeMsg').textContent = ''; };
-$('codeGo').onclick = () => {
-  try {
-    const t = $('codeBox').value.trim();
-    if (!t.startsWith('SKY1-')) throw 0;
-    const d = JSON.parse(atob(t.slice(5)));
-    if (typeof d.s !== 'number') throw 0;
-    S.story = clamp(Math.max(S.story, d.s), 0, STORY.length);
-    for (const k in d.st || {}) S.stars[k] = Math.max(S.stars[k] || 0, d.st[k]);
-    for (const k in d.b || {}) S.best[k] = Math.max(S.best[k] || 0, d.b[k]);
-    if (d.c && (!S.check || d.c.m >= S.check.m)) S.check = d.c;
-    save(); refreshMenu();
-    $('codeMsg').textContent = `✅ Loaded! Story: ${Math.min(S.story, STORY.length)}/${STORY.length} missions done.`;
-    $('codeGo').classList.add('hidden');
-  } catch (e) { $('codeMsg').textContent = '❌ That code did not work. Check you copied all of it.'; }
 };
 $('resetStory').onclick = function () {
   if (this.dataset.armed) { S.story = 0; S.stars = {}; S.check = null; save(); refreshMenu(); this.textContent = 'Story progress reset'; delete this.dataset.armed; return; }

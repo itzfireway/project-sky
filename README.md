@@ -16,7 +16,7 @@ Weather (menu): Sunny, Cloudy, Rain, Storm (lightning, bumpy air), Snow or Rando
 
 World: Bay City (towers), Maple Town and 3 villages, roads with bridges and cars between the towns and airfields. Buildings are solid.
 
-Saving: story progress, checkpoints (after each part of a mission), stars and best scores save in the browser (localStorage 'sky-settings'). "▶ Continue story" on the menu. A save code (menu → Saved progress) moves progress to another device.
+Saving: story progress, checkpoints (after each part of a mission), stars and best scores save in the browser (localStorage 'sky-settings'). "▶ Continue story" on the menu. Sign in with Google (menu → Saved progress) to keep it in your Google account and play on any device.
 
 Six planes: Sky Cub, Barnstormer (biplane), Red Racer, Falcon Jet, Float Hopper (lands on water) and Big Hauler.
 
