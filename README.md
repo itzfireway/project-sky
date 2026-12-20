@@ -12,7 +12,7 @@ A 3D airplane game in one web page (three.js). Fly through rings, pop balloons, 
 
 Fighting: guns, lock-on missiles (F), flares (X) and barrel rolls (R) to beat enemy missiles and bullets, and bombs (B) on the Float Hopper and Big Hauler. Every plane has its own guns, missiles and armor. Pirates attack in teams, dodge when you aim at them, and shake you off their tail; aces fire missiles and use flares. The Iron Kestrel and the Vulture bombers have parts you can shoot off. Enemies glow red. Land on any runway to repair and reload.
 
-Cameras (C): chase, far, cockpit with working dials, nose. Hold V to look back. Crashes play a slow-motion replay (can be turned off in settings).
+Cameras (C): chase, far, cockpit with working dials, nose. Hold V to look back. Every crash plays a slow-motion replay, and the end screen has a button to watch it again (the automatic one can be turned off in settings).
 
 Sound: every plane has its own engine sound, plus wind, passing enemies, and music that changes when a fight starts. All made in the browser, no sound files.
 
@@ -25,5 +25,5 @@ Saving: story progress, checkpoints (after each part of a mission), stars and be
 Six planes: Sky Cub, Barnstormer (biplane), Red Racer, Falcon Jet, Float Hopper (lands on water) and Big Hauler.
 
 Computer: ↑/↓ throttle, W/S nose up/down, A/D or ←/→ turn, G wheels, Space shoot, Shift boost, F missile, X flares, R barrel roll, B bomb, C camera, V look back, J another job, P pause.
-Phone: stick (left), throttle slider + buttons (right). Menu → Phone controls: Auto / Always on / Off.
+Phone: stick (left), throttle slider + buttons (right). Menu → Phone controls: Auto / Always on / Off. Settings or the pause screen → Customize buttons: drag them anywhere, change their size and how see-through they are (saved separately for sideways and upright).
 Double-click `start.command` to play on a phone on the same Wi-Fi.
