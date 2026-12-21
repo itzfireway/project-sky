@@ -369,7 +369,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 'use strict';
-const BUILD = '2026-12-21.1';
+const BUILD = '2026-12-21.2';
 const $ = id => document.getElementById(id);
 const clamp = THREE.MathUtils.clamp, lerp = THREE.MathUtils.lerp;
 const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
@@ -3291,16 +3291,19 @@ const dialTex = new THREE.CanvasTexture(dialCv); dialTex.encoding = THREE.sRGBEn
   const dash = new THREE.MeshStandardMaterial({ color: col('#23262c'), roughness: 0.85 }), metal = new THREE.MeshStandardMaterial({ color: col('#3c424c'), roughness: 0.5, metalness: 0.4 });
   const add = (geo, mat, x, y, z, rx = 0, ry = 0, rz = 0) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.rotation.set(rx, ry, rz); cockpit.add(m); return m; };
   const bar = (a, b, r) => { const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, A.distanceTo(B), 8), metal); m.position.copy(A).add(B).multiplyScalar(0.5); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), B.sub(A).normalize()); cockpit.add(m); };
-  add(new THREE.BoxGeometry(3.4, 0.6, 0.3), dash, 0, -0.74, -1.4, -0.12);
-  add(new THREE.CylinderGeometry(0.11, 0.11, 3.4, 10), dash, 0, -0.42, -1.36, 0, 0, Math.PI / 2);
-  add(new THREE.PlaneGeometry(1.5, 0.44), new THREE.MeshBasicMaterial({ map: dialTex }), 0, -0.63, -1.22, -0.14);
-  // the panel goes all the way down and to both sides, so you never see sky or sea under the dashboard
-  add(new THREE.PlaneGeometry(14, 6), dash, 0, -3.52, -1.42);
-  add(new THREE.BoxGeometry(14, 0.1, 0.2), metal, 0, -0.5, -1.45);
+  // the dashboard is drawn on top of the world (depth test always passes, in this order), so the ground can never cut into it
+  const top = (m, order) => { m.renderOrder = order; m.material = m.material.clone(); m.material.depthFunc = THREE.AlwaysDepth; return m; };   // still writes depth, so clouds and water stay behind it
+  top(add(new THREE.BoxGeometry(3.4, 0.6, 0.3), dash, 0, -0.74, -1.4, -0.12), 2);
+  top(add(new THREE.CylinderGeometry(0.11, 0.11, 3.4, 10), dash, 0, -0.42, -1.36, 0, 0, Math.PI / 2), 2);
+  top(add(new THREE.PlaneGeometry(1.5, 0.44), new THREE.MeshBasicMaterial({ map: dialTex }), 0, -0.63, -1.22, -0.14), 3);
+  // the panel goes all the way down and to both sides, so you never see sky, sea or runway under the dashboard.
+  // It leans back at the bottom so it stays past the camera's near plane, even with the nose up on the ground
+  top(add(new THREE.PlaneGeometry(44, 10), dash, 0, -5.4, -2.2, 0.5), 1);
+  top(add(new THREE.BoxGeometry(30, 0.1, 0.2), metal, 0, -0.5, -1.45), 2);
   const trimRed = new THREE.MeshStandardMaterial({ color: col('#b3202a'), roughness: 0.5 }), knob = new THREE.MeshStandardMaterial({ color: col('#e9e2cf'), roughness: 0.4 });
   for (const s of [-1, 1]) {   // switches beside the dials
-    for (let i = 0; i < 4; i++) add(new THREE.CylinderGeometry(0.028, 0.034, 0.07, 10), i === 1 ? trimRed : knob, s * (0.92 + i * 0.16), -0.62, -1.23, Math.PI / 2);
-    for (let i = 0; i < 4; i++) add(new THREE.BoxGeometry(0.09, 0.05, 0.03), i === 2 ? trimRed : metal, s * (0.92 + i * 0.16), -0.78, -1.21);
+    for (let i = 0; i < 4; i++) top(add(new THREE.CylinderGeometry(0.028, 0.034, 0.07, 10), i === 1 ? trimRed : knob, s * (0.92 + i * 0.16), -0.62, -1.23, Math.PI / 2), 3);
+    for (let i = 0; i < 4; i++) top(add(new THREE.BoxGeometry(0.09, 0.05, 0.03), i === 2 ? trimRed : metal, s * (0.92 + i * 0.16), -0.78, -1.21), 3);
   }
   const nose = add(new THREE.SphereGeometry(1, 24, 14), playerPaint, 0, -0.95, -3.2); nose.scale.set(0.75, 0.42, 1.9);
   bar([-1.5, -0.45, -1.35], [-0.95, 1.15, -1.2], 0.035); bar([1.5, -0.45, -1.35], [0.95, 1.15, -1.2], 0.035); bar([-0.95, 1.15, -1.2], [0.95, 1.15, -1.2], 0.035);
