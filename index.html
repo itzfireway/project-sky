@@ -369,7 +369,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 'use strict';
-const BUILD = '2026-12-20.2';
+const BUILD = '2026-12-21.1';
 const $ = id => document.getElementById(id);
 const clamp = THREE.MathUtils.clamp, lerp = THREE.MathUtils.lerp;
 const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
@@ -3670,7 +3670,15 @@ document.querySelectorAll('#touchPick .pick').forEach(b => b.onclick = () => { S
 $('soundBtn').onclick = () => { S.sound = S.sound ? 0 : 1; save(); refreshMenu(); };
 $('musicBtn').onclick = () => { S.music = S.music ? 0 : 1; save(); refreshMenu(); };
 $('replayBtn').onclick = () => { S.replay = S.replay ? 0 : 1; save(); refreshMenu(); };
-$('play').onclick = () => { if (S.mode === 'story') { audio(); showChapters(); } else start(); };
+function goFull() {
+  const d = document, el = d.documentElement;
+  if (d.fullscreenElement || d.webkitFullscreenElement) return;
+  try {
+    const r = el.requestFullscreen ? el.requestFullscreen({ navigationUI: 'hide' }) : el.webkitRequestFullscreen && el.webkitRequestFullscreen();
+    if (r && r.catch) r.catch(() => {});
+  } catch (e) {}
+}
+$('play').onclick = () => { goFull(); if (S.mode === 'story') { audio(); showChapters(); } else start(); };
 $('chapBack').onclick = () => { $('chapters').classList.add('hidden'); $('menu').classList.remove('hidden'); };
 $('watch').onclick = () => { const again = RP.again; if (!again || G.state !== 'over') return; $('over').classList.add('hidden'); startReplay(again); };
 $('again').onclick = () => { if (G.mode === 'free') return respawn(); fromCheck = G.mode === 'story'; start(); };
