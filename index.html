@@ -369,7 +369,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 'use strict';
-const BUILD = '2026-12-21.2';
+const BUILD = '2026-12-21.3';
 const $ = id => document.getElementById(id);
 const clamp = THREE.MathUtils.clamp, lerp = THREE.MathUtils.lerp;
 const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
@@ -3908,9 +3908,9 @@ function loop(now) {
   requestAnimationFrame(loop);
   const dt = clamp((now - last) / 1000, 0, 0.05); last = now;   // never negative (the first frame can be stamped before the world finished building)
   if (G.state === 'fly') { update(dt); if (G.state === 'fly') updateHud(dt); }
-  if (G.state === 'menu') menuShot(now);
   const off = G.state === 'menu' && innerWidth > 900 && !$('menu').classList.contains('hidden');
   if (off !== !!camera.view?.enabled) { if (off) camera.setViewOffset(innerWidth, innerHeight, -Math.min(260, innerWidth * 0.17), innerHeight * 0.14, innerWidth, innerHeight); else camera.clearViewOffset(); }
+  if (G.state === 'menu') menuShot(now);   // the menu has its own camera: the chase camera must not fight it
   else if (RP.on) updateReplay(dt);
   else if (G.state !== 'paused') updateCamera(dt);
   if (G.state !== 'paused') updateFx(RP.on ? dt * 0.5 : dt);
